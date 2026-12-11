@@ -7,8 +7,9 @@ interface Props {
   from: "left" | "right";
   stopKey: string;
   col: 1 | 3;
+  walkers?: boolean; // wandelaars over de sfeerbeelden, standaard aan
 }
-const { keys, from, stopKey, col } = Astro.props;
+const { keys, from, stopKey, col, walkers = true } = Astro.props;
 ---
 
 <!-- Sfeerbeelden naast een halte; de volgorde wordt in de browser geschud (zie scripts/journey.ts) -->
@@ -24,5 +25,5 @@ const { keys, from, stopKey, col } = Astro.props;
   {keys.map((k) => (
     <div class="scene-blob" title={scenes[k].title} data-scene={k} set:html={scenes[k].svg} />
   ))}
-  <Walkers />
+  {walkers && <Walkers />}
 </div>

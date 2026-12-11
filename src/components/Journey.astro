@@ -1,4 +1,5 @@
 ---
+import { news as newsItems } from "../data/news";
 import Scenes from "./Scenes.astro";
 import Explorer from "./Explorer.astro";
 
@@ -58,10 +59,11 @@ const chain = [
   { tag: "mbo", name: "ROC Aventus", text: "Toepassing en nieuwe werkwijzen in de praktijk.", bg: "#B8D836", ring: "", ink: "text-ink" },
 ];
 
+// Eerste bericht komt uit src/data/news.ts; de rest zijn nog placeholders.
 const news = [
-  { label: "[TITEL NIEUWSBERICHT 1]", color: "#B8D836" },
-  { label: "[SYMPOSIUM · DATUM]", color: "#52BCCE" },
-  { label: "[TITEL NIEUWSBERICHT 2]", color: "#009C82" },
+  ...newsItems.slice(0, 1).map((n) => ({ label: n.title, color: n.color, href: `/nieuws/${n.slug}/` })),
+  { label: "[SYMPOSIUM · DATUM]", color: "#52BCCE", href: "#agenda" },
+  { label: "[TITEL NIEUWSBERICHT 2]", color: "#009C82", href: "#agenda" },
 ];
 ---
 
@@ -82,8 +84,26 @@ const news = [
     <path id="track-progress" data-route d="M0 0" fill="none" stroke="url(#trackGrad)" stroke-width="8" stroke-linecap="round"></path>
   </svg>
   <div id="track-dots" class="track" aria-hidden="true"></div>
-  <div id="track-runner" class="track pointer-events-none absolute z-[1] hidden size-[52px] overflow-hidden rounded-full border-[3px] border-volt bg-ink" aria-hidden="true">
-    <img src="/favicon.svg" alt="" class="size-full" />
+  <!-- De loper: de houding wordt in scripts/journey.ts uitgerekend uit hoe ver het pad is afgelegd -->
+  <div id="track-runner" class="track pointer-events-none absolute z-[1] hidden size-16" aria-hidden="true">
+    <svg viewBox="0 0 64 64" class="size-full overflow-visible" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g id="rn">
+        <!-- witte rand zodat de loper overal te zien is -->
+        <g stroke="#FFFFFF" stroke-width="11">
+          <polyline data-limb="legB" /><polyline data-limb="armB" /><polyline data-limb="torso" />
+          <polyline data-limb="legF" /><polyline data-limb="armF" />
+        </g>
+        <g stroke="#1E2328" stroke-width="6.5">
+          <polyline data-limb="legB" /><polyline data-limb="armB" />
+        </g>
+        <polyline data-limb="torso" stroke="#1E2328" stroke-width="8" />
+        <g stroke="#1E2328" stroke-width="6.5">
+          <polyline data-limb="legF" /><polyline data-limb="armF" />
+        </g>
+        <circle id="rn-head" r="6.5" fill="#B8D836" stroke="#FFFFFF" stroke-width="2.5" />
+        <circle id="rn-head-in" r="6.5" fill="#B8D836" />
+      </g>
+    </svg>
   </div>
 
   <div class="relative z-[2] mx-auto flex w-full max-w-[1280px] flex-col gap-14">
@@ -105,7 +125,7 @@ const news = [
           ))}
         </div>
       </div>
-      <Scenes keys={["tennis", "voetbal", "zwembad", "fiets"]} from="right" stopKey="a1" col={3} />
+      <Scenes keys={["tennis", "voetbal", "zwembad", "fiets"]} from="right" stopKey="a1" col={3} walkers={false} />
     </div>
 
     <!-- Halte 2: netwerkverkenner -->
@@ -144,14 +164,14 @@ const news = [
             {news.map((n) => (
               <li class="flex items-center gap-3.5">
                 <span aria-hidden="true" class="size-3.5 flex-none rounded-full" style={`background:${n.color}`}></span>
-                <a href="#agenda" class="text-ink no-underline hover:text-ocean">{n.label}</a>
+                <a href={n.href} class="text-ink no-underline hover:text-ocean">{n.label}</a>
               </li>
             ))}
           </ul>
           <div role="img" aria-label="[FOTO: mensen in beweging, ronde uitsnede]" class="box-border flex size-40 flex-none items-center justify-center rounded-full border-2 border-dashed border-silver bg-mist p-5 text-center font-display text-[13px] text-graphite">[FOTO]</div>
         </div>
       </div>
-      <Scenes keys={["park", "atletiek", "zkh"]} from="right" stopKey="g1" col={3} />
+      <Scenes keys={["park", "atletiek", "zkh"]} from="right" stopKey="g1" col={3} walkers={false} />
     </div>
 
     <!-- Eindbestemming -->
@@ -160,7 +180,7 @@ const news = [
         <p class="font-display text-sm font-semibold tracking-[.08em] text-volt uppercase">Eindbestemming</p>
         <h2 class="font-display text-[40px] leading-[1.1] font-bold text-white">Heb je een vraag uit de praktijk?</h2>
         <p class="text-lg leading-relaxed text-white">We denken mee en zoeken de partner die bij je past.</p>
-        <a href="mailto:[E-MAILADRES]" class="rounded-full bg-volt px-7 py-3.5 font-display text-[17px] font-bold text-ink no-underline hover:bg-white hover:text-ink">Neem contact op</a>
+        <a href="mailto:info@move-hub.nl" class="rounded-full bg-volt px-7 py-3.5 font-display text-[17px] font-bold text-ink no-underline hover:bg-white hover:text-ink">Neem contact op</a>
       </div>
     </div>
   </div>

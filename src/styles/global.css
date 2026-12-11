@@ -128,9 +128,15 @@
 .sway { animation: sway 1.6s ease-in-out infinite alternate; }
 .sway2 { animation: sway 1.3s ease-in-out infinite alternate-reverse; }
 @keyframes sway { to { transform: translateX(22px); } }
-.tball { animation: tball 1.4s ease-in-out infinite alternate; }
-@keyframes tball { 50% { transform: translate(18px, 52px); } to { transform: translate(4px, 104px); } }
-.fball { animation: fball 4s ease-in-out infinite; }
+/* De bal vliegt diagonaal in een rechte lijn: heen en terug precies dezelfde slag (1,4 s, tempo van de andere animaties) */
+.tball { animation: tball 2.8s linear infinite; }
+@keyframes tball {
+  0% { transform: translate(0, 0); animation-timing-function: cubic-bezier(.3, .5, .5, 1); }
+  50% { transform: translate(38px, 104px); animation-timing-function: cubic-bezier(.3, .5, .5, 1); }
+  100% { transform: translate(0, 0); }
+}
+/* linear: de bal remt niet af bij elk keerpunt, dus staat nergens even stil */
+.fball { animation: fball 4s linear infinite; }
 @keyframes fball { 25% { transform: translate(-30px, -20px); } 50% { transform: translate(20px, -30px); } 75% { transform: translate(38px, 22px); } }
 .drift { animation: drift 3s ease-in-out infinite alternate; }
 @keyframes drift { to { transform: translate(8px, -6px); } }

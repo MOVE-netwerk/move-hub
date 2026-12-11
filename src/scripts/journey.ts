@@ -16,6 +16,11 @@ function init(J: HTMLElement) {
   const prog = svg.querySelector<SVGPathElement>("#track-progress")!;
   const dotsHost = J.querySelector<HTMLElement>("#track-dots")!;
   const runner = J.querySelector<HTMLElement>("#track-runner")!;
+  const rn = runner.querySelector<SVGGElement>("#rn")!;
+  const limbs: Record<string, SVGPolylineElement[]> = {};
+  runner.querySelectorAll<SVGPolylineElement>("[data-limb]").forEach((el) => (limbs[el.dataset.limb!] ||= []).push(el));
+  const heads = Array.from(runner.querySelectorAll<SVGCircleElement>("circle"));
+  let facing = 1;
   const stops = Array.from(J.querySelectorAll<HTMLElement>("[data-node]"));
   const scenes = Array.from(J.querySelectorAll<HTMLElement>("[data-scenes-for]"));
 
@@ -123,6 +128,41 @@ function init(J: HTMLElement) {
     track();
   }
 
+  // Zet de loper in de houding die hoort bij de afgelegde afstand over het pad (heen en terug scrollen = heen en terug rennen)
+  const rad = Math.PI / 180;
+  function pose(len: number) {
+    const STRIDE = 78; // pad-pixels per volledige pas (links + rechts)
+    const ph = -(len / STRIDE) * 2 * Math.PI; // minus: de benen gaan vooruit als je omlaag scrolt
+    const hip = { x: 30, y: 38 };
+    const sh = { x: 35, y: 22 }; // schouder: romp leunt licht naar voren
+    const pt = (o: { x: number; y: number }, l: number, a: number) => ({ x: o.x + l * Math.sin(a * rad), y: o.y + l * Math.cos(a * rad) });
+    const str = (...p: { x: number; y: number }[]) => p.map((q) => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(" ");
+
+    const leg = (p: number) => {
+      const t = 42 * Math.sin(p); // bovenbeen t.o.v. verticaal, positief = naar voren
+      const flex = 12 + 62 * Math.max(0, Math.sin(p - 1.1)); // knie klapt om bij het naar voren zwaaien
+      const knee = pt(hip, 11, t);
+      return str(hip, knee, pt(knee, 11, t - flex));
+    };
+    const arm = (p: number) => {
+      const u = -40 * Math.sin(p);
+      const elbow = pt(sh, 8, u);
+      return str(sh, elbow, pt(elbow, 8, u + 85));
+    };
+    const set = (k: string, v: string) => limbs[k]?.forEach((e) => e.setAttribute("points", v));
+    set("legF", leg(ph));
+    set("legB", leg(ph + Math.PI));
+    set("armF", arm(ph + Math.PI));
+    set("armB", arm(ph));
+    set("torso", str(hip, sh));
+    const head = { x: 38.5, y: 14 };
+    heads.forEach((h) => {
+      h.setAttribute("cx", String(head.x));
+      h.setAttribute("cy", String(head.y));
+    });
+    rn.setAttribute("transform", `translate(0 ${(-2.2 * Math.abs(Math.sin(ph))).toFixed(2)})`);
+  }
+
   function track() {
     if (!items.length || !totalLen) return;
     const stat = mode === "static";
@@ -165,8 +205,15 @@ function init(J: HTMLElement) {
     runner.style.display = show ? "block" : "none";
     if (show) {
       const pt = prog.getPointAtLength(lo);
-      runner.style.left = `${pt.x - 26}px`;
-      runner.style.top = `${pt.y - 26}px`;
+      runner.style.left = `${pt.x - 32}px`;
+      runner.style.top = `${pt.y - 32}px`;
+      // Kijk in de looprichting (links of rechts)
+      const ahead = prog.getPointAtLength(Math.min(totalLen, lo + 6));
+      const back = prog.getPointAtLength(Math.max(0, lo - 6));
+      if (ahead.x - back.x > 0.5) facing = 1;
+      else if (ahead.x - back.x < -0.5) facing = -1;
+      runner.style.transform = facing < 0 ? "scaleX(-1)" : "";
+      pose(lo);
     }
   }
 

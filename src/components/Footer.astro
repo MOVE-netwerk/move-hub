@@ -1,5 +1,11 @@
 ---
-const partners = ["Saxion", "UT", "VU", "Aventus"];
+const partners = [
+  { name: "Saxion University of Applied Sciences", src: "/logos/saxion.png", tile: "bg-white" },
+  { name: "University of Twente", src: "/logos/utwente.png", tile: "bg-white" },
+  { name: "Vrije Universiteit Amsterdam", src: "/logos/vu.png", tile: "bg-white" },
+  // Het Aventus-logo is wit, dus op een donkere tegel
+  { name: "ROC Aventus", src: "/logos/aventus-wit.png", tile: "bg-navy" },
+];
 ---
 
 <footer class="bg-ink px-[5vw] pt-14 pb-10 text-silver">
@@ -7,7 +13,9 @@ const partners = ["Saxion", "UT", "VU", "Aventus"];
     <img src="/logo.svg" alt="MOVE logo" class="h-16 w-auto" />
     <div class="grid flex-[1_1_520px] grid-cols-2 gap-3 sm:grid-cols-4">
       {partners.map((p) => (
-        <div class="rounded-full bg-white p-3.5 text-center font-display text-sm text-graphite">[LOGO {p}]</div>
+        <div class={`flex h-16 items-center justify-center rounded-full px-6 ${p.tile}`}>
+          <img src={p.src} alt={p.name} class="max-h-10 w-auto max-w-full object-contain" />
+        </div>
       ))}
     </div>
   </div>

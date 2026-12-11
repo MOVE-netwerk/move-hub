@@ -1,4 +1,6 @@
 ---
+// base is "/" op subpagina's, zodat de menulinks naar de homepage gaan
+const { base = "" } = Astro.props;
 const links = [
   { href: "#netwerk", label: "Netwerk" },
   { href: "#aanbod", label: "Wat we bieden" },
@@ -9,14 +11,14 @@ const links = [
 ---
 
 <header class="flex flex-wrap items-center justify-between gap-4 bg-ink px-[5vw] py-5">
-  <a href="#top" aria-label="MOVE-hub, naar de homepage" class="flex">
+  <a href={base + "#top"} aria-label="MOVE-hub, naar de homepage" class="flex">
     <img src="/logo.svg" alt="MOVE logo" class="h-14 w-auto" />
   </a>
   <nav aria-label="Hoofdmenu" class="flex flex-wrap gap-7 font-display text-base font-semibold">
-    {links.map((l) => <a href={l.href} class="text-paper no-underline hover:text-volt">{l.label}</a>)}
+    {links.map((l) => <a href={base + l.href} class="text-paper no-underline hover:text-volt">{l.label}</a>)}
   </nav>
   <a
-    href="#netwerk"
+    href={base + "#netwerk"}
     class="rounded-full bg-volt px-6 py-3 font-display text-base font-bold text-ink no-underline hover:bg-white hover:text-ink"
   >Vind een partner</a>
 </header>

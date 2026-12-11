@@ -7,7 +7,7 @@ export const scenes: Record<string, Scene> = {
   tennis: {
     key: "tennis",
     title: "Tennisvereniging",
-    svg: `${open}<rect width="200" height="200" fill="#00675A"/><rect x="45" y="18" width="110" height="164" rx="4" fill="#0077B3"/><g fill="none" stroke="#FFFFFF" stroke-width="2"><rect x="55" y="28" width="90" height="144"/><line x1="55" y1="58" x2="145" y2="58"/><line x1="55" y1="142" x2="145" y2="142"/><line x1="100" y1="58" x2="100" y2="142"/></g><line x1="48" y1="100" x2="152" y2="100" stroke="#F7F8F8" stroke-width="4"/><circle class="anim sway" cx="88" cy="38" r="7" fill="#F7F8F8"/><circle class="anim sway2" cx="112" cy="162" r="7" fill="#B8D836"/><circle class="anim tball" cx="92" cy="48" r="4" fill="#B8D836"/></svg>`,
+    svg: `${open}<rect width="200" height="200" fill="#00675A"/><rect x="45" y="18" width="110" height="164" rx="4" fill="#0077B3"/><g fill="none" stroke="#FFFFFF" stroke-width="2"><rect x="55" y="28" width="90" height="144"/><line x1="55" y1="58" x2="145" y2="58"/><line x1="55" y1="142" x2="145" y2="142"/><line x1="100" y1="58" x2="100" y2="142"/></g><line x1="48" y1="100" x2="152" y2="100" stroke="#F7F8F8" stroke-width="4"/><circle class="anim sway" cx="88" cy="38" r="7" fill="#F7F8F8"/><circle class="anim sway2" cx="112" cy="162" r="7" fill="#E2476C"/><circle class="anim tball" cx="92" cy="48" r="4" fill="#B8D836"/></svg>`,
   },
   voetbal: {
     key: "voetbal",

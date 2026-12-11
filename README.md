@@ -33,7 +33,7 @@ npm run build    # output in dist/
 - `public/logo.svg`: stand-in for the MOVE logo. Replace it with the real logo (keep the file name, or update the `<img>` tags in `Header`, `Footer` and `Journey`).
 - `public/map.svg`: schematic stand-in for the map of the Netherlands in the hero. Replace it with the real map image (any format; update `src` in `Hero.astro`).
 - News items, symposium and photo in "Nieuws & agenda" (`Journey.astro`).
-- Contact address: `mailto:[E-MAILADRES]` (`Journey.astro`).
+- Contact address: `info@move-hub.nl` (`Journey.astro`), already filled in.
 - Partner logos in the footer (`Footer.astro`).
 - Partners and projects per card in the network explorer (`src/data/network.ts`, the `ph` list).
 
