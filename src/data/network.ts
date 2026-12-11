@@ -33,7 +33,7 @@ export const lenses: Record<string, Lens> = {
     items: [
       { id: "sport", label: "Sport", color: "#0077B3", ink: "#FFFFFF", text: "Topsport en breedtesport: als bron van innovatie én als plek waar kennis landt.", tags: ["Topsport", "Breedtesport"], partners: ph },
       { id: "ond", label: "Onderwijs", color: "#B8D836", ink: "#1E2328", text: "Scholen en studenten: bewegen en vitaliteit in en rond het onderwijs.", tags: ["Scholen", "Studenten"], partners: ph },
-      { id: "arb", label: "Arbeid & gezond ouder worden", color: "#009C82", ink: "#1E2328", text: "Vitaal aan het werk en gezond ouder worden.", tags: ["Werkplek", "Ouderen"], partners: ph },
+      { id: "arb", label: "Werk", color: "#009C82", ink: "#1E2328", text: "Vitaal en productief aan het werk.", tags: ["Werkplek", "Productiviteit"], partners: ph },
       { id: "zorg", label: "Zorg", color: "#52BCCE", ink: "#1E2328", text: "De hele zorgketen, met de zelfredzaamheid van de patiënt of cliënt als focus.", tags: ["Zorgketen", "Zelfredzaamheid"], partners: ph },
       { id: "veil", label: "Veiligheid", color: "#002C5F", ink: "#FFFFFF", text: "Uniformberoepen: defensie, politie en brandweer.", tags: ["Defensie", "Politie", "Brandweer"], partners: ph },
     ],

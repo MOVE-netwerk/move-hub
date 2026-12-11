@@ -4,7 +4,6 @@ const { base = "" } = Astro.props;
 const links = [
   { href: "#netwerk", label: "Netwerk" },
   { href: "#aanbod", label: "Wat we bieden" },
-  { href: "#keten", label: "Kennisketen" },
   { href: "#agenda", label: "Nieuws & agenda" },
   { href: "#contact", label: "Contact" },
 ];
@@ -15,7 +14,7 @@ const links = [
     <img src="/logo.svg" alt="MOVE logo" class="h-14 w-auto" />
   </a>
   <nav aria-label="Hoofdmenu" class="flex flex-wrap gap-7 font-display text-base font-semibold">
-    {links.map((l) => <a href={base + l.href} class="text-paper no-underline hover:text-volt">{l.label}</a>)}
+    {links.map((l) => <a href={l.href.startsWith("/") ? l.href : base + l.href} class="text-paper no-underline hover:text-volt">{l.label}</a>)}
   </nav>
   <a
     href={base + "#netwerk"}

@@ -1,0 +1,63 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { aanbod, chain } from "../../data/aanbod";
+
+export function getStaticPaths() {
+  return aanbod.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+---
+
+<Layout title={`${item.title} · MOVE-hub`} description={item.intro}>
+  <Header base="/" />
+  <main class="bg-paper px-[5vw] py-16">
+    <article class="mx-auto max-w-[720px]">
+      <a href="/#aanbod" class="font-display text-[15px] font-semibold text-ocean no-underline hover:text-navy">← Wat kan MOVE-hub bieden?</a>
+      <div class="mt-8 flex items-center gap-5">
+        <div aria-hidden="true" class="flex size-[72px] flex-none items-center justify-center rounded-full" style={`background:${item.bg}`}>
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke={item.stroke} stroke-width="2" stroke-linecap="round" set:html={item.icon} />
+        </div>
+        <h1 class="font-display text-[clamp(32px,4.5vw,52px)] leading-[1.1] font-bold text-navy">{item.title}</h1>
+      </div>
+      <p class="mt-6 font-display text-xl leading-[1.4] font-semibold text-pine">{item.intro}</p>
+      <div class="mt-8 flex flex-col gap-5 text-lg leading-relaxed text-ink">
+        {item.body.map((p) => <p>{p}</p>)}
+      </div>
+
+      {item.slug === "kennis" && (
+        <section id="keten" class="mt-12 flex flex-col gap-4 rounded-[32px] bg-white p-9">
+          <h2 class="font-display text-[32px] leading-[1.1] font-bold text-navy">Eén kennisketen: wo, hbo en mbo</h2>
+          <p class="text-lg leading-relaxed text-graphite">Van wetenschappelijk onderzoek via praktijkgericht onderzoek naar toepassing door professionals. En terug: praktijkvragen voeden nieuw onderzoek. Instappen kan op elk niveau.</p>
+          <div class="mt-2 flex flex-col gap-4">
+            {chain.map((c) => (
+              <div class="flex items-center gap-5">
+                <div class={`box-border flex size-[88px] flex-none items-center justify-center rounded-full font-display text-2xl font-bold ${c.ink} ${c.ring}`} style={`background:${c.bg}`}>{c.tag}</div>
+                <div class="flex flex-col gap-1.5">
+                  <h3 class="font-display text-[22px] text-navy">{c.name}</h3>
+                  <p class="text-base leading-normal">{c.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div class="mt-10 flex flex-wrap gap-4">
+        {item.cta && (
+          <a
+            href={item.cta.href}
+            class="inline-block rounded-full bg-gradient-to-r from-ocean to-jade px-7 py-3.5 font-display text-[17px] font-bold text-white no-underline hover:text-white hover:brightness-110"
+          >{item.cta.label}</a>
+        )}
+        <a
+          href="mailto:info@move-hub.nl"
+          class="inline-block rounded-full bg-volt px-7 py-3.5 font-display text-[17px] font-bold text-ink no-underline hover:bg-navy hover:text-white"
+        >Neem contact op</a>
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>

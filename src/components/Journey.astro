@@ -1,5 +1,6 @@
 ---
 import { news as newsItems } from "../data/news";
+import { aanbod, chain } from "../data/aanbod";
 import Scenes from "./Scenes.astro";
 import Explorer from "./Explorer.astro";
 
@@ -22,43 +23,6 @@ const decor = [
   "left:12%;top:88%;width:20px;height:20px;background:#52BCCE",
 ];
 
-const offers = [
-  {
-    title: "Netwerk",
-    text: "Eén aanspreekpunt: we koppelen onderzoeks- en praktijkvragen en partners aan elkaar.",
-    bg: "#0077B3",
-    stroke: "#FFFFFF",
-    icon: '<circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="12" cy="21" r="2"/><path d="M6 6l4 4M18 6l-4 4M12 15v4"/>',
-  },
-  {
-    title: "Kennis",
-    text: "Expertise van vier kennisinstellingen, van wo en hbo tot mbo, en bruikbare kennisproducten.",
-    bg: "#009C82",
-    stroke: "#1E2328",
-    icon: '<path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2"/><path d="M8 8h6"/>',
-  },
-  {
-    title: "Innovatiekracht",
-    text: "Onderzoekers en studenten die met jouw praktijkvraag aan de slag gaan, op elk instapniveau.",
-    bg: "#52BCCE",
-    stroke: "#1E2328",
-    icon: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
-  },
-  {
-    title: "Vouchers",
-    text: "Kleine bijdragen voor gezamenlijke projecten die laten zien dat samenwerken werkt.",
-    bg: "#B8D836",
-    stroke: "#1E2328",
-    icon: '<rect x="3" y="7" width="18" height="12" rx="3"/><path d="M8 7V5h8v2M12 11v4M10 13h4"/>',
-  },
-];
-
-const chain = [
-  { tag: "wo", name: "Universiteit Twente en VU Amsterdam", text: "Wetenschappelijke basis, sensoren en meetmethoden.", bg: "#002C5F", ring: "border-4 border-ocean", ink: "text-white" },
-  { tag: "hbo", name: "Saxion", text: "Praktijkgericht onderzoek, data en AI, netwerkregie.", bg: "#009C82", ring: "", ink: "text-ink" },
-  { tag: "mbo", name: "ROC Aventus", text: "Toepassing en nieuwe werkwijzen in de praktijk.", bg: "#B8D836", ring: "", ink: "text-ink" },
-];
-
 // Eerste bericht komt uit src/data/news.ts; de rest zijn nog placeholders.
 const news = [
   ...newsItems.slice(0, 1).map((n) => ({ label: n.title, color: n.color, href: `/nieuws/${n.slug}/` })),
@@ -67,7 +31,7 @@ const news = [
 ];
 ---
 
-<section id="aanbod" class="relative overflow-hidden px-[5vw] pt-10 pb-[120px]" data-journey>
+<section id="aanbod" class="relative overflow-clip px-[5vw] pt-10 pb-[120px]" data-journey>
   {decor.map((s) => <div aria-hidden="true" class="absolute z-0 rounded-full" style={s} />)}
 
   <!-- Het pad door de reis; de vorm wordt in de browser berekend (scripts/journey.ts) -->
@@ -108,24 +72,69 @@ const news = [
 
   <div class="relative z-[2] mx-auto flex w-full max-w-[1280px] flex-col gap-14">
     <!-- Halte 1 -->
-    <div class="row grid grid-cols-[minmax(0,1fr)_160px_minmax(0,1fr)]">
+    <div id="halte1" class="row relative grid grid-cols-[minmax(0,1fr)_160px_minmax(0,1fr)]">
       <div id="aanbodblok" class={`${card} [grid-column:1] justify-self-end`} data-node="L" data-key="a1" data-from="left">
         <p class={eyebrow}>Halte 1</p>
-        <h2 class={h2}>Wat MOVE-hub biedt</h2>
-        <p class={lead}>We werken aan zelfredzaamheid, met de thema's prestatieoptimalisatie, vitaliteit en weerbaarheid. Zo helpen we je verder:</p>
+        <h2 class={h2}>Wat kan MOVE-hub bieden?</h2>
         <div class="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {offers.map((o) => (
-            <div class="flex flex-col gap-2.5 rounded-3xl bg-paper p-5">
+          {aanbod.map((o) => (
+            <a href={`/aanbod/${o.slug}/`} data-tak={o.slug} aria-controls="zijtak" aria-expanded="false" style={`--tak:${o.bg}`} class="tak-kaart group flex flex-col gap-2.5 rounded-3xl bg-paper p-5 text-ink no-underline transition hover:-translate-y-0.5 hover:bg-mist hover:text-ink hover:shadow-md">
               <div aria-hidden="true" class="flex size-[52px] items-center justify-center rounded-full" style={`background:${o.bg}`}>
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke={o.stroke} stroke-width="2" stroke-linecap="round" set:html={o.icon} />
               </div>
               <h3 class="font-display text-xl text-navy">{o.title}</h3>
               <p class="text-[15px] leading-normal">{o.text}</p>
-            </div>
+              <span class="mt-auto font-display text-[15px] font-semibold text-ocean group-hover:text-navy">Lees meer →</span>
+            </a>
           ))}
         </div>
       </div>
       <Scenes keys={["tennis", "voetbal", "zwembad", "fiets"]} from="right" stopKey="a1" col={3} walkers={false} />
+
+      <!-- Zijtak: de uitleg van een kaart klapt uit als aftakking van de lijn (scripts/zijtak.ts) -->
+      <svg id="tak-svg" class="track pointer-events-none absolute inset-0 z-[1] h-full w-full overflow-visible" aria-hidden="true">
+        <path id="tak-pad" d="M0 0" fill="none" stroke="url(#trackGrad)" stroke-width="8" stroke-linecap="round"></path>
+        <circle id="tak-start" r="9" fill="#FFFFFF" stroke="#0077B3" stroke-width="4" opacity="0"></circle>
+        <circle id="tak-eind" r="7" fill="#B8D836" opacity="0"></circle>
+      </svg>
+      <div id="zijtak" class="zijtak relative z-[2] w-full max-w-[560px] self-center justify-self-start [grid-row:1] [grid-column:3]" hidden>
+        {aanbod.map((o) => (
+          <article data-detail={o.slug} hidden class="flex flex-col gap-4 rounded-[32px] bg-white p-9 shadow-[0_20px_60px_-30px_rgba(0,44,95,.45)]" style={`border-top:6px solid ${o.bg}`}>
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div aria-hidden="true" class="flex size-[60px] flex-none items-center justify-center rounded-full" style={`background:${o.bg}`}>
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke={o.stroke} stroke-width="2" stroke-linecap="round" set:html={o.icon} />
+                </div>
+                <h3 tabindex="-1" class="font-display text-[32px] leading-[1.1] font-bold text-navy outline-none">{o.title}</h3>
+              </div>
+              <button type="button" data-tak-sluit aria-label="Sluit uitleg" class="flex size-11 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-mist font-display text-2xl text-navy hover:bg-navy hover:text-white">×</button>
+            </div>
+            <p class="font-display text-lg leading-[1.4] font-semibold text-pine">{o.intro}</p>
+            {o.body.map((p) => <p class="text-base leading-relaxed text-ink">{p}</p>)}
+            {o.slug === "kennis" && (
+              <div class="mt-2 flex flex-col gap-3 rounded-3xl bg-paper p-5">
+                <h4 class="font-display text-xl font-bold text-navy">Eén kennisketen: wo, hbo en mbo</h4>
+                <p class="text-[15px] leading-normal text-graphite">Van wetenschappelijk onderzoek via praktijkgericht onderzoek naar toepassing door professionals. En terug: praktijkvragen voeden nieuw onderzoek. Instappen kan op elk niveau.</p>
+                {chain.map((c, i) => (
+                  <div class="keten-stap flex items-center gap-4" style={`--i:${i}`}>
+                    <div class={`box-border flex size-[60px] flex-none items-center justify-center rounded-full font-display text-lg font-bold ${c.ink} ${c.ring}`} style={`background:${c.bg}`}>{c.tag}</div>
+                    <div class="flex flex-col gap-0.5">
+                      <p class="font-display text-lg text-navy">{c.name}</p>
+                      <p class="text-[15px] leading-normal">{c.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            <div class="mt-2 flex flex-wrap gap-3">
+              {o.cta && (
+                <a href={o.cta.href.replace(/^\//, "")} class="rounded-full bg-gradient-to-r from-ocean to-jade px-6 py-3 font-display text-base font-bold text-white no-underline hover:text-white hover:brightness-110">{o.cta.label}</a>
+              )}
+              <a href="#contact" class="rounded-full bg-volt px-6 py-3 font-display text-base font-bold text-ink no-underline hover:bg-navy hover:text-white">Neem contact op</a>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
 
     <!-- Halte 2: netwerkverkenner -->
@@ -135,29 +144,8 @@ const news = [
 
     <!-- Halte 3 -->
     <div class="row grid grid-cols-[minmax(0,1fr)_160px_minmax(0,1fr)]">
-      <div id="keten" class={`${card} [grid-column:3] justify-self-start`} data-node="R" data-key="k1" data-from="right">
+      <div id="agenda" class={`${card} [grid-column:3] justify-self-start`} data-node="R" data-key="g1" data-from="right">
         <p class={eyebrow}>Halte 3</p>
-        <h2 class={h2}>Eén kennisketen: wo, hbo en mbo</h2>
-        <p class={lead}>Van wetenschappelijk onderzoek via praktijkgericht onderzoek naar toepassing door professionals. En terug: praktijkvragen voeden nieuw onderzoek. Instappen kan op elk niveau.</p>
-        <div class="mt-2 flex flex-col gap-4">
-          {chain.map((c) => (
-            <div class="flex items-center gap-5">
-              <div class={`box-border flex size-[88px] flex-none items-center justify-center rounded-full font-display text-2xl font-bold ${c.ink} ${c.ring}`} style={`background:${c.bg}`}>{c.tag}</div>
-              <div class="flex flex-col gap-1.5">
-                <h3 class="font-display text-[22px] text-navy">{c.name}</h3>
-                <p class="text-base leading-normal">{c.text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <Scenes keys={["uni", "hbo", "mbo"]} from="left" stopKey="k1" col={1} />
-    </div>
-
-    <!-- Halte 4 -->
-    <div class="row grid grid-cols-[minmax(0,1fr)_160px_minmax(0,1fr)]">
-      <div id="agenda" class={`${card} [grid-column:1] justify-self-end`} data-node="L" data-key="g1" data-from="left">
-        <p class={eyebrow}>Halte 4</p>
         <h2 class={h2}>Nieuws &amp; agenda</h2>
         <div class="flex flex-wrap items-center gap-6">
           <ul class="m-0 flex flex-[1_1_240px] list-none flex-col gap-3.5 p-0 font-display text-lg">
@@ -171,7 +159,7 @@ const news = [
           <div role="img" aria-label="[FOTO: mensen in beweging, ronde uitsnede]" class="box-border flex size-40 flex-none items-center justify-center rounded-full border-2 border-dashed border-silver bg-mist p-5 text-center font-display text-[13px] text-graphite">[FOTO]</div>
         </div>
       </div>
-      <Scenes keys={["park", "atletiek", "zkh"]} from="right" stopKey="g1" col={3} walkers={false} />
+      <Scenes keys={["park", "atletiek", "zkh"]} from="left" stopKey="g1" col={1} walkers={false} />
     </div>
 
     <!-- Eindbestemming -->
@@ -179,7 +167,7 @@ const news = [
       <div class="rv box-border flex w-full max-w-[720px] flex-col items-center gap-3.5 self-center rounded-[32px] bg-navy px-10 py-9 text-center" data-node="S" data-key="s5" data-from="up">
         <p class="font-display text-sm font-semibold tracking-[.08em] text-volt uppercase">Eindbestemming</p>
         <h2 class="font-display text-[40px] leading-[1.1] font-bold text-white">Heb je een vraag uit de praktijk?</h2>
-        <p class="text-lg leading-relaxed text-white">We denken mee en zoeken de partner die bij je past.</p>
+        <p class="text-lg leading-relaxed text-white">Sluit je gratis aan bij het netwerk of leg je vraag voor. We denken mee en zoeken de partner die bij je past.</p>
         <a href="mailto:info@move-hub.nl" class="rounded-full bg-volt px-7 py-3.5 font-display text-[17px] font-bold text-ink no-underline hover:bg-white hover:text-ink">Neem contact op</a>
       </div>
     </div>
@@ -188,4 +176,5 @@ const news = [
 
 <script>
   import "../scripts/journey";
+  import "../scripts/zijtak";
 </script>

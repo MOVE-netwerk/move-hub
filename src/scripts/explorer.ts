@@ -36,7 +36,7 @@ function drawWorld() {
   const buttons = nodes
     .map(
       (n) =>
-        `<button type="button" class="node" data-id="${n.id}" style="position:absolute;left:${n.x - size / 2}px;top:${n.y - size / 2}px;width:${size}px;height:${size}px;border-radius:50%;border:0;background:${n.color};color:${n.ink};font-family:'Outfit Variable',Arial,sans-serif;font-weight:700;font-size:16px;line-height:1.15;padding:12px;box-sizing:border-box;hyphens:auto"><span style="display:block;font-size:12px;font-weight:600;opacity:.85;margin-bottom:4px">${esc(n.sub || lens.kicker)}</span>${esc(n.label)}</button>`,
+        `<button type="button" class="node" data-id="${n.id}" style="position:absolute;left:${n.x - size / 2}px;top:${n.y - size / 2}px;width:${size}px;height:${size}px;border-radius:50%;border:0;background:${n.color};color:${n.ink};font-family:'Outfit Variable',Arial,sans-serif;font-weight:700;font-size:16px;line-height:1.15;padding:12px;box-sizing:border-box;hyphens:manual"><span style="display:block;font-size:12px;font-weight:600;opacity:.85;margin-bottom:4px">${esc(n.sub || lens.kicker)}</span>${esc(n.label)}</button>`,
     )
     .join("");
   world.innerHTML =

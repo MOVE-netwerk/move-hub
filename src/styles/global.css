@@ -95,10 +95,61 @@
   transition-delay: 250ms;
 }
 
+/* ---------- Zijtak: uitleg van een aanbodkaart ---------- */
+.tak-kaart[aria-expanded="true"] {
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--tak);
+}
+#halte1.tak-open .scenes {
+  opacity: 0 !important;
+  transform: scale(0.92) !important;
+  pointer-events: none;
+}
+#zijtak article {
+  animation: takin 600ms cubic-bezier(0.2, 0.8, 0.2, 1) 250ms both;
+}
+@keyframes takin {
+  from {
+    opacity: 0;
+    transform: translateX(-48px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+#zijtak .keten-stap {
+  animation: takin 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(550ms + var(--i) * 140ms);
+}
+#tak-pad {
+  transition: stroke-dashoffset 700ms cubic-bezier(0.6, 0, 0.2, 1);
+}
+#tak-start,
+#tak-eind {
+  transition: opacity 300ms ease;
+}
+#tak-eind {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: takpuls 1.6s ease-in-out infinite;
+}
+@keyframes takpuls {
+  50% {
+    transform: scale(1.5);
+  }
+}
+
 @media (max-width: 900px) {
   .track,
   .scenes {
     display: none;
+  }
+  .row > .zijtak {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    justify-self: center !important;
+    margin-top: 24px;
   }
   .row {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -110,8 +161,14 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .rv,
-  .world {
+  .world,
+  #tak-pad {
     transition: none;
+  }
+  #zijtak article,
+  #zijtak .keten-stap,
+  #tak-eind {
+    animation: none;
   }
   .scenes .anim {
     animation: none;

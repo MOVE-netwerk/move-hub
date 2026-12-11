@@ -97,8 +97,15 @@ function init(J: HTMLElement) {
     let py = 0;
     let s = 1;
     let c = "";
-    items.forEach((it) => {
+    items.forEach((it, i) => {
       const dy = it.y - py;
+      // Eerste stuk is kort (van de bovenrand naar Halte 1): recht, anders ontstaat een kronkel
+      if (i === 0) {
+        d += ` L ${cx} ${it.y}`;
+        py = it.y;
+        if (it.kind === "L" || it.kind === "R") c += ` M ${cx} ${it.y} L ${Math.round(it.edge)} ${it.y}`;
+        return;
+      }
       d += ` C ${cx + s * A} ${Math.round(py + dy * 0.45)} ${cx + s * A} ${Math.round(it.y - dy * 0.45)} ${cx} ${it.y}`;
       s = -s;
       py = it.y;
