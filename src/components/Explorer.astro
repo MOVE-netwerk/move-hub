@@ -1,0 +1,35 @@
+---
+import { lenses } from "../data/network";
+const keys = Object.keys(lenses);
+---
+
+<div class="box-border flex w-full max-w-[760px] flex-col items-center gap-3.5 self-center rounded-[32px] bg-white px-10 py-9 text-center">
+  <p class="font-display text-sm font-semibold tracking-[.08em] text-pine uppercase">Halte 2</p>
+  <h2 class="font-display text-[40px] leading-[1.1] font-bold text-navy">Ontdek het netwerk</h2>
+  <p class="max-w-[600px] text-lg leading-relaxed text-graphite">
+    Kies een invalshoek en klik op een cirkel om in te zoomen. Zo vind je de partners, projecten en
+    faciliteiten die bij jouw vraag passen.
+  </p>
+  <div id="lenses" role="group" aria-label="Invalshoek" class="flex flex-wrap gap-2 rounded-full bg-mist p-1.5">
+    {keys.map((k, i) => (
+      <button
+        type="button"
+        data-lens={k}
+        aria-pressed={i === 0 ? "true" : "false"}
+        class="cursor-pointer rounded-full border-0 bg-transparent px-5 py-3 font-display text-[15px] font-bold text-navy aria-pressed:bg-navy aria-pressed:text-white"
+      >{lenses[k].label}</button>
+    ))}
+  </div>
+  <p id="crumb" class="font-display text-[15px] font-semibold text-graphite">Netwerk › {lenses[keys[0]].label}</p>
+</div>
+
+<div class="w-full overflow-x-auto rounded-[32px]">
+  <div id="stage" class="relative mx-auto h-[640px] w-[1180px] overflow-hidden rounded-[32px] bg-ink">
+    <div id="world" class="world absolute top-0 left-0 h-[640px] w-[1180px] origin-top-left"></div>
+    <div id="panel" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+  import "../scripts/explorer";
+</script>

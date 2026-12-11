@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1e2328;
+  --color-paper: #f7f8f8;
+  --color-navy: #002c5f;
+  --color-ocean: #0077b3;
+  --color-jade: #009c82;
+  --color-pine: #00675a;
+  --color-aqua: #52bcce;
+  --color-volt: #b8d836;
+  --color-coral: #e2476c;
+  --color-graphite: #686b6e;
+  --color-silver: #afb1b3;
+  --color-mist: #f0f1f2;
+
+  --font-display: "Outfit Variable", Arial, sans-serif;
+  --font-body: "Bitter", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+  }
+  a {
+    color: var(--color-ocean);
+  }
+  a:hover {
+    color: var(--color-pine);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-aqua);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ---------- Netwerkverkenner ---------- */
+.world {
+  transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.node {
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+  cursor: pointer;
+}
+.node:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 6px rgb(82 188 206 / 0.35);
+}
+.card-in {
+  animation: cardin 500ms ease both;
+}
+@keyframes cardin {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- De reis: onthullen bij scrollen ---------- */
+.rv {
+  transition:
+    opacity 800ms ease,
+    transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rv[data-rv="hidden"] {
+  opacity: 0;
+}
+.rv[data-rv="hidden"][data-from="left"] {
+  transform: translateX(-72px);
+}
+.rv[data-rv="hidden"][data-from="right"] {
+  transform: translateX(72px);
+}
+.rv[data-rv="hidden"][data-from="up"] {
+  transform: translateY(40px) scale(0.97);
+}
+.rv[data-rv="shown"].scenes {
+  transition-delay: 250ms;
+}
+
+@media (max-width: 900px) {
+  .track,
+  .scenes {
+    display: none;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .row > .stop {
+    grid-column: 1 !important;
+    justify-self: center !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv,
+  .world {
+    transition: none;
+  }
+  .scenes .anim {
+    animation: none;
+  }
+}
+
+/* ---------- Animaties in de sfeerbeelden ---------- */
+.scenes .anim {
+  animation-play-state: paused;
+}
+.scenes.on .anim {
+  animation-play-state: running;
+}
+.sway { animation: sway 1.6s ease-in-out infinite alternate; }
+.sway2 { animation: sway 1.3s ease-in-out infinite alternate-reverse; }
+@keyframes sway { to { transform: translateX(22px); } }
+.tball { animation: tball 1.4s ease-in-out infinite alternate; }
+@keyframes tball { 50% { transform: translate(18px, 52px); } to { transform: translate(4px, 104px); } }
+.fball { animation: fball 4s ease-in-out infinite; }
+@keyframes fball { 25% { transform: translate(-30px, -20px); } 50% { transform: translate(20px, -30px); } 75% { transform: translate(38px, 22px); } }
+.drift { animation: drift 3s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(8px, -6px); } }
+.swim1 { animation: swim 3.2s ease-in-out infinite alternate; }
+.swim2 { animation: swim 2.6s ease-in-out infinite alternate; }
+.swim3 { animation: swim 3.8s ease-in-out infinite alternate; }
+@keyframes swim { to { transform: translateX(116px); } }
+.ride { animation: ride 3.5s linear infinite; }
+@keyframes ride { from { transform: translateX(-70px); } to { transform: translateX(210px); } }
+.walk { animation: walk 5s ease-in-out infinite alternate; }
+.walk2 { animation: walk 4s ease-in-out infinite alternate-reverse; }
+@keyframes walk { to { transform: translateX(-40px); } }
+.gather { transform-origin: 100px 148px; animation: gather 1.8s ease-in-out infinite alternate; }
+@keyframes gather { to { transform: scale(0.72); } }
+.bob { animation: bob 1.2s ease-in-out infinite alternate; }
+.bob2 { animation: bob 1.5s ease-in-out infinite alternate-reverse; }
+@keyframes bob { to { transform: translateY(5px); } }
+.spin { transform-origin: 100px 100px; animation: spin 6s linear infinite; }
+.spin2 { transform-origin: 100px 100px; animation: spin 9s linear infinite reverse; }
+.spin3 { transform-origin: 100px 100px; animation: spin 4.5s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.walkx { animation-name: walkx; animation-timing-function: linear; animation-iteration-count: infinite; }
+.walkx.rev { animation-direction: reverse; }
+@keyframes walkx { from { transform: translateX(-40px); } to { transform: translateX(560px); } }
+.step { animation: bob 0.45s ease-in-out infinite alternate; }
+.step2 { animation: bob 0.5s ease-in-out infinite alternate-reverse; }
+.amb { animation: amb 5s linear infinite; }
+@keyframes amb { from { transform: translateX(-50px); } to { transform: translateX(220px); } }
+.blink { animation: blink 0.5s steps(2) infinite; }
+.blink2 { animation: blink 0.5s steps(2) infinite reverse; }
+@keyframes blink { to { opacity: 0.1; } }
+
+/* ---------- Sfeerbeelden (ronde, zachte uitsneden) ---------- */
+.scene-blob {
+  flex: none;
+  width: 270px;
+  height: 250px;
+  margin: -18px -26px;
+  opacity: 0.92;
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+}

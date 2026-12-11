@@ -1,0 +1,28 @@
+---
+import { scenes } from "../data/scenes";
+import Walkers from "./Walkers.astro";
+
+interface Props {
+  keys: string[];
+  from: "left" | "right";
+  stopKey: string;
+  col: 1 | 3;
+}
+const { keys, from, stopKey, col } = Astro.props;
+---
+
+<!-- Sfeerbeelden naast een halte; de volgorde wordt in de browser geschud (zie scripts/journey.ts) -->
+<div
+  class:list={[
+    "scenes rv relative flex w-full max-w-[560px] flex-wrap items-center justify-center self-center py-6 [grid-row:1]",
+    col === 1 ? "[grid-column:1] justify-self-end" : "[grid-column:3] justify-self-start",
+  ]}
+  data-scenes-for={stopKey}
+  data-from={from}
+  aria-hidden="true"
+>
+  {keys.map((k) => (
+    <div class="scene-blob" title={scenes[k].title} data-scene={k} set:html={scenes[k].svg} />
+  ))}
+  <Walkers />
+</div>

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+# Deploy key for TransIP: never commit
+transip_deploy
+transip_deploy.pub
+.DS_Store

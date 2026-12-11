@@ -1,0 +1,58 @@
+name: Build and publish to deploy branch
+
+# Bouwt de site en zet het resultaat (dist/) op de branch "deploy".
+# Plesk (Git-extensie) haalt die branch op en zet hem live.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Publish dist/ to the deploy branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+
+          # Bestaande deploy-branch ophalen, zodat de geschiedenis doorloopt (Plesk kan dan gewoon pullen)
+          if git ls-remote --exit-code --heads "$REMOTE" deploy >/dev/null 2>&1; then
+            git clone --depth 1 --single-branch -b deploy "$REMOTE" deploy-out
+          else
+            mkdir deploy-out
+            git -C deploy-out init -b deploy
+            git -C deploy-out remote add origin "$REMOTE"
+          fi
+
+          # Oude bestanden weg (behalve .git), nieuwe build erin
+          find deploy-out -mindepth 1 -maxdepth 1 -not -name .git -exec rm -rf {} +
+          cp -r dist/. deploy-out/
+
+          cd deploy-out
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Build $COMMIT_SHA" || echo "Nothing to deploy"
+          git push origin HEAD:deploy

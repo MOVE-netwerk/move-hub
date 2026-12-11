@@ -1,0 +1,30 @@
+---
+import "@fontsource-variable/outfit";
+import "@fontsource/bitter/400.css";
+import "@fontsource/bitter/600.css";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = "MOVE-hub · Wetenschap de praktijk in",
+  description = "MOVE-hub is het regionale netwerk voor sport, bewegen en gezondheid. Saxion, Vrije Universiteit Amsterdam, Universiteit Twente en ROC Aventus verbinden wetenschap met de praktijk.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1E2328" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

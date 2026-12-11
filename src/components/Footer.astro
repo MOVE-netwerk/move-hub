@@ -1,0 +1,15 @@
+---
+const partners = ["Saxion", "UT", "VU", "Aventus"];
+---
+
+<footer class="bg-ink px-[5vw] pt-14 pb-10 text-silver">
+  <div class="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-8">
+    <img src="/logo.svg" alt="MOVE logo" class="h-16 w-auto" />
+    <div class="grid flex-[1_1_520px] grid-cols-2 gap-3 sm:grid-cols-4">
+      {partners.map((p) => (
+        <div class="rounded-full bg-white p-3.5 text-center font-display text-sm text-graphite">[LOGO {p}]</div>
+      ))}
+    </div>
+  </div>
+  <p class="mx-auto mt-8 max-w-[1280px] text-sm">MOVE-hub · Apeldoorn, Regio Stedendriehoek · www.move-hub.nl</p>
+</footer>

@@ -1,0 +1,23 @@
+---
+// Kleine wandelaars die over de sfeerbeelden lopen.
+const walkers = [
+  { top: "18%", dur: 22, delay: -3, rev: false, a: ["#0077B3", "#E9C3A0"], b: ["#002C5F", "#8D5A3B"] },
+  { top: "46%", dur: 28, delay: -11, rev: true, a: ["#B8D836", "#C68E62"], b: ["#52BCCE", "#F1D2B6"] },
+  { top: "72%", dur: 25, delay: -7, rev: false, a: ["#E2476C", "#8D5A3B"], b: ["#009C82", "#E9C3A0"] },
+  { top: "90%", dur: 31, delay: -17, rev: true, a: ["#002C5F", "#F1D2B6"], b: ["#FFFFFF", "#C68E62"] },
+];
+---
+
+<div class="pointer-events-none absolute inset-0 overflow-hidden">
+  {walkers.map((w) => (
+    <div
+      class:list={["anim walkx absolute left-0 h-5 w-[34px]", { rev: w.rev }]}
+      style={`top:${w.top};animation-duration:${w.dur}s;animation-delay:${w.delay}s`}
+    >
+      <svg width="34" height="20" viewBox="0 0 34 20">
+        <g class="anim step"><ellipse cx="8" cy="12" rx="5" ry="3.2" fill={w.a[0]} /><circle cx="8" cy="7" r="2.6" fill={w.a[1]} /></g>
+        <g class="anim step2"><ellipse cx="24" cy="13" rx="5" ry="3.2" fill={w.b[0]} /><circle cx="24" cy="8" r="2.6" fill={w.b[1]} /></g>
+      </svg>
+    </div>
+  ))}
+</div>

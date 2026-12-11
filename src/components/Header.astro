@@ -1,0 +1,22 @@
+---
+const links = [
+  { href: "#netwerk", label: "Netwerk" },
+  { href: "#aanbod", label: "Wat we bieden" },
+  { href: "#keten", label: "Kennisketen" },
+  { href: "#agenda", label: "Nieuws & agenda" },
+  { href: "#contact", label: "Contact" },
+];
+---
+
+<header class="flex flex-wrap items-center justify-between gap-4 bg-ink px-[5vw] py-5">
+  <a href="#top" aria-label="MOVE-hub, naar de homepage" class="flex">
+    <img src="/logo.svg" alt="MOVE logo" class="h-14 w-auto" />
+  </a>
+  <nav aria-label="Hoofdmenu" class="flex flex-wrap gap-7 font-display text-base font-semibold">
+    {links.map((l) => <a href={l.href} class="text-paper no-underline hover:text-volt">{l.label}</a>)}
+  </nav>
+  <a
+    href="#netwerk"
+    class="rounded-full bg-volt px-6 py-3 font-display text-base font-bold text-ink no-underline hover:bg-white hover:text-ink"
+  >Vind een partner</a>
+</header>
