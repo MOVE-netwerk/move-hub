@@ -8,6 +8,7 @@ export type NetNode = {
   text: string;
   tags: string[];
   partners: string[];
+  video?: { src: string; poster: string; label: string }; // korte video in het infopaneel
 };
 export type Lens = { label: string; kicker: string; items: NetNode[] };
 
@@ -22,7 +23,7 @@ export const lenses: Record<string, Lens> = {
     label: "Thema's",
     kicker: "Thema",
     items: [
-      { id: "prest", label: "Prestatie­optimalisatie", color: "#0077B3", ink: "#FFFFFF", text: "Efficiënter presteren door technologie en kennis over te dragen, ook van topsport naar andere sporten en naar de breedtesport.", tags: ["Technologietransfer", "Kennistransfer", "Minimale sensoren"], partners: ph },
+      { id: "prest", label: "Prestatie­optimalisatie", color: "#0077B3", ink: "#FFFFFF", text: "Efficiënter presteren door technologie en kennis over te dragen, ook van topsport naar andere sporten en naar de breedtesport.", tags: ["Technologietransfer", "Kennistransfer", "Minimale sensoren"], partners: ph, video: { src: "/video/zwemmer.mp4", poster: "/video/zwemmer.jpg", label: "Zwemmer met bewegingssensor op de arm" } },
       { id: "vita", label: "Vitaliteit", color: "#009C82", ink: "#1E2328", text: "Kennis en gedrag over gezond bewegen verbeteren met gerichte kennisproducten. Ons belangrijkste doel: kinderen in beweging krijgen.", tags: ["Gezond bewegen", "Kinderen", "Kennisproducten"], partners: ph },
       { id: "weer", label: "Weerbaarheid", color: "#52BCCE", ink: "#1E2328", text: "Stress meten en kennis ontwikkelen over presteren onder druk.", tags: ["Stress meten", "Presteren onder druk"], partners: ph },
     ],
